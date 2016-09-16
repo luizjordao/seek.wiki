@@ -1,13 +1,38 @@
 # **Seek Web Api**
 
-This solution is divided in 3 (three) parts:
+The Seek Web Api was built in order to simplify the process of ads purchase from customers.
 
-* Application
-* Migrations
-* Tests
+The solution contains the following projects.
 
-The first part (Application), contains a Web project and a Class Library. The web project contains the API wich calls many modules on the Class Library, responsible for the business logic, entities, infrastructure, etc.
+* **Seek.Checkout.WebApi:** Contains the Web API engine
+* **Seek.Checkout.WebApi.Tests**: Contains the basic Unit Tests for the WebApi modules.
+* **Seek** : Contains the engine (core libraries) used by the Web API project
+* **Seek.Migrations**: Contains the database migrations which allow the up and down of database versions.
 
-The Migrations project is used in order to keep track the database and also go up and down on its versions.
+### **The Web API**
 
-The Tests project contains a simple unit test for this application, which is not fully covered yet.
+In order to use the purchase WebApi, you can use the following resource.
+* "seek/checkout" 
+
+This resource is responsible for receiving the order model and returns the total price, based on pricing rules.
+The expected order model contains the customer and the skus. 
+The following example show a functional model (json):
+
+```json
+{
+	"Customer": 
+	{
+		"Id": "unilever"
+	},
+  	"Skus": 
+  	[
+    	{ "Id": "classic" },
+    	{ "Id": "classic" },
+    	{ "Id": "classic" },
+    	{ "Id": "premium" }
+	]	
+}
+```
+**Environment**
+
+QA: http://seekcheckout.apphb.com/seek
